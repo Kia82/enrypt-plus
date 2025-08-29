@@ -1,0 +1,8 @@
+[package]
+name = "encrypt-plus"
+version = "0.0.1"
+edition = "2024"
+
+[dependencies]
+base64 = "0.22.1"
+ring = "0.17.14"
