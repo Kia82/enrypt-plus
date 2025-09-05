@@ -34,8 +34,4 @@ fn main() {
         println!("{}", String::from_utf8_lossy(chunk2));
     }
 
-
-
-
-
 }
