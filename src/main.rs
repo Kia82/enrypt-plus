@@ -23,20 +23,4 @@ fn main() {
 
     }
 
-    let b64 = general_purpose::STANDARD.encode(private_key.as_ref());
-
-    for chunk in b64.as_bytes().chunks(64) {
-        println!("{}", String::from_utf8_lossy(chunk))
-    }
-
-    let b64Text = general_purpose::STANDARD.encode(signature.as_ref());
-
-    for chunk2 in b64Text.as_bytes().chunks(64) {
-        println!("{}", String::from_utf8_lossy(chunk2));
-    }
-
-
-
-
-
 }
