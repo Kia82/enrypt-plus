@@ -8,19 +8,18 @@ fn main() {
     let key_pair = Ed25519KeyPair::from_pkcs8(private_key.as_ref()).unwrap();
 
     // Data to sign
-    let message = b"kir to sign";
+    let message = b"kir to sign1";
 
     //sign the message
     let signature: Signature = key_pair.sign(message);
 
     let public_key = key_pair.public_key();
     let public_key_bytes = public_key.as_ref();
-
     let public_key_for_verification = UnparsedPublicKey::new(&ED25519, public_key_bytes);
+    
     match public_key_for_verification.verify(message, signature.as_ref()) {
         Ok(_) => println!("signature verified"),
         Err(_) => println!("signature failed")
-
     }
 
     let b64 = general_purpose::STANDARD.encode(private_key.as_ref());
